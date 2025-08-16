@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams } from 'react-router-dom';
-import { Star, ShoppingCart, Heart, Truck, RotateCcw, Shield, Share2, Minus, Plus } from 'lucide-react';
+import { Star, ShoppingCart, Heart, Truck, RotateCcw, Shield, Share2, Minus, Plus, CreditCard } from 'lucide-react';
 import Header from './Header';
 import Footer from './Footer';
 import SizeGuideModal from './SizeGuideModal';

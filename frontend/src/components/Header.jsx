@@ -1,134 +1,130 @@
 import React, { useState } from 'react';
-import { Search, ShoppingBag, Menu, X, User, Heart } from 'lucide-react';
+import { Search, ShoppingBag, User, Heart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import MobileNavigation from './MobileNavigation';
 import { mockNavItems } from '../mock';
 
 const Header = () => {
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
 
   return (
     <>
+      {/* Skip to main content link */}
+      <a href="#main-content" className="skip-to-main">
+        Skip to main content
+      </a>
+
       {/* Top Bar */}
-      <div className="bg-gray-100 text-gray-700 text-sm py-2">
+      <div className="bg-gray-100 text-gray-700 text-sm py-2" role="banner">
         <div className="max-w-7xl mx-auto px-4 text-center">
           <span>Free shipping on orders over ₹1,999 | Easy 30-day returns | Cash on Delivery available</span>
         </div>
       </div>
 
       {/* Main Header */}
-      <header className="bg-white shadow-sm sticky top-0 z-50">
+      <header className="bg-white shadow-sm sticky top-0 z-50" role="banner">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             {/* Mobile Menu Button */}
-            <button
-              className="md:hidden p-2 rounded-md hover:bg-gray-100 transition-colors"
-              onClick={() => setIsMobileMenuOpen(true)}
-            >
-              <Menu className="h-6 w-6 text-gray-700" />
-            </button>
+            <MobileNavigation />
 
             {/* Logo */}
             <div className="flex-shrink-0">
-              <h1 className="text-2xl font-bold text-gray-900">
+              <Link 
+                to="/" 
+                className="text-2xl font-bold text-gray-900 hover:text-blue-600 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 rounded"
+                aria-label="Nexawears - Go to homepage"
+              >
                 Nexawears
-              </h1>
+              </Link>
             </div>
 
             {/* Desktop Navigation */}
-            <nav className="hidden md:flex space-x-8">
+            <nav className="hidden md:flex space-x-8" role="navigation" aria-label="Main navigation">
               {mockNavItems.map((item) => (
-                <a
+                <Link
                   key={item.name}
-                  href={item.href}
-                  className="text-gray-700 hover:text-blue-500 font-medium transition-colors duration-200 py-2"
+                  to={item.href}
+                  className="text-gray-700 hover:text-blue-500 font-medium transition-colors duration-200 py-2 px-1 rounded focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                  aria-current={window.location.pathname === item.href ? 'page' : undefined}
                 >
                   {item.name}
-                </a>
+                </Link>
               ))}
             </nav>
 
             {/* Right Side Icons */}
-            <div className="flex items-center space-x-4">
+            <div className="flex items-center space-x-2">
               {/* Search */}
               <button
-                className="p-2 rounded-md hover:bg-gray-100 transition-colors"
+                className="p-3 rounded-md hover:bg-gray-100 transition-colors touch-manipulation focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
                 onClick={() => setIsSearchOpen(!isSearchOpen)}
+                aria-label={isSearchOpen ? 'Close search' : 'Open search'}
+                aria-expanded={isSearchOpen}
+                style={{ minWidth: '44px', minHeight: '44px' }}
               >
-                <Search className="h-5 w-5 text-gray-700" />
+                <Search className="h-5 w-5 text-gray-700" aria-hidden="true" />
               </button>
 
               {/* Wishlist - Desktop Only */}
-              <button className="hidden md:block p-2 rounded-md hover:bg-gray-100 transition-colors">
-                <Heart className="h-5 w-5 text-gray-700" />
-              </button>
+              <Link
+                to="/wishlist"
+                className="hidden md:flex p-3 rounded-md hover:bg-gray-100 transition-colors touch-manipulation focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                aria-label="View wishlist"
+                style={{ minWidth: '44px', minHeight: '44px' }}
+              >
+                <Heart className="h-5 w-5 text-gray-700" aria-hidden="true" />
+              </Link>
 
               {/* User Account - Desktop Only */}
-              <button className="hidden md:block p-2 rounded-md hover:bg-gray-100 transition-colors">
-                <User className="h-5 w-5 text-gray-700" />
-              </button>
+              <Link
+                to="/account"
+                className="hidden md:flex p-3 rounded-md hover:bg-gray-100 transition-colors touch-manipulation focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                aria-label="My account"
+                style={{ minWidth: '44px', minHeight: '44px' }}
+              >
+                <User className="h-5 w-5 text-gray-700" aria-hidden="true" />
+              </Link>
 
               {/* Shopping Bag */}
-              <button className="p-2 rounded-md hover:bg-gray-100 transition-colors relative">
-                <ShoppingBag className="h-5 w-5 text-gray-700" />
-                <span className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+              <Link
+                to="/cart"
+                className="p-3 rounded-md hover:bg-gray-100 transition-colors relative touch-manipulation focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
+                aria-label="Shopping cart (2 items)"
+                style={{ minWidth: '44px', minHeight: '44px' }}
+              >
+                <ShoppingBag className="h-5 w-5 text-gray-700" aria-hidden="true" />
+                <span 
+                  className="absolute -top-1 -right-1 bg-blue-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center font-semibold"
+                  aria-hidden="true"
+                >
                   2
                 </span>
-              </button>
+              </Link>
             </div>
           </div>
 
           {/* Search Bar */}
           {isSearchOpen && (
-            <div className="pb-4">
+            <div className="pb-4" role="search">
               <div className="relative">
+                <label htmlFor="header-search" className="sr-only">
+                  Search for products
+                </label>
                 <input
                   type="text"
+                  id="header-search"
                   placeholder="Search for products..."
-                  className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  className="w-full px-4 py-3 pl-12 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  style={{ minHeight: '44px' }}
+                  autoComplete="off"
+                  autoFocus
                 />
-                <Search className="absolute right-3 top-3 h-5 w-5 text-gray-400" />
+                <Search className="absolute left-3 top-3 h-5 w-5 text-gray-400" aria-hidden="true" />
               </div>
             </div>
           )}
         </div>
-
-        {/* Mobile Menu Overlay */}
-        {isMobileMenuOpen && (
-          <div className="fixed inset-0 z-50 md:hidden">
-            <div className="fixed inset-0 bg-black bg-opacity-50" onClick={() => setIsMobileMenuOpen(false)} />
-            <div className="fixed top-0 left-0 h-full w-80 bg-white shadow-lg">
-              <div className="flex items-center justify-between p-4 border-b">
-                <h2 className="text-xl font-bold text-gray-900">Menu</h2>
-                <button
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className="p-2 rounded-md hover:bg-gray-100 transition-colors"
-                >
-                  <X className="h-6 w-6 text-gray-700" />
-                </button>
-              </div>
-              <nav className="py-4">
-                {mockNavItems.map((item) => (
-                  <a
-                    key={item.name}
-                    href={item.href}
-                    className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-blue-500 transition-colors"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    {item.name}
-                  </a>
-                ))}
-                <div className="border-t mt-4 pt-4">
-                  <a href="/account" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-blue-500 transition-colors">
-                    My Account
-                  </a>
-                  <a href="/wishlist" className="block px-4 py-3 text-gray-700 hover:bg-gray-100 hover:text-blue-500 transition-colors">
-                    Wishlist
-                  </a>
-                </div>
-              </nav>
-            </div>
-          </div>
-        )}
       </header>
     </>
   );

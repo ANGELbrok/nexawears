@@ -1,66 +1,21 @@
-/* Custom styles for Nexawears */
+/* Critical CSS inlined in index.css for performance */
+
+/* Custom styles for Nexawears - Non-critical CSS */
 .App {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;
 }
 
-/* Line clamp utility for text truncation */
-.line-clamp-2 {
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+/* Performance optimizations */
+img[loading="lazy"] {
+  opacity: 0;
+  transition: opacity 0.3s ease-in-out;
 }
 
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
+img[loading="lazy"].loaded {
+  opacity: 1;
 }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: #f1f1f1;
-}
-
-::-webkit-scrollbar-thumb {
-  background: #0EA5E9;
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: #0284c7;
-}
-
-/* Focus states for accessibility */
-*:focus {
-  outline: 2px solid #0EA5E9;
-  outline-offset: 2px;
-}
-
-/* Button hover effects */
-.btn-primary {
-  @apply bg-blue-500 hover:bg-blue-600 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105;
-}
-
-.btn-secondary {
-  @apply bg-transparent border-2 border-gray-300 text-gray-700 hover:border-blue-500 hover:text-blue-500 font-semibold py-3 px-6 rounded-lg transition-all duration-300;
-}
-
-/* Loading animation */
-@keyframes spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-.animate-spin {
-  animation: spin 1s linear infinite;
-}
-
-/* Custom animations */
+/* Defer non-critical animations */
 @keyframes fadeInUp {
   from {
     opacity: 0;
@@ -76,35 +31,7 @@ html {
   animation: fadeInUp 0.6s ease-out;
 }
 
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.animate-pulse {
-  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
-}
-
-@keyframes bounce {
-  0%, 100% {
-    transform: translateY(-25%);
-    animation-timing-function: cubic-bezier(0.8, 0, 1, 1);
-  }
-  50% {
-    transform: translateY(0);
-    animation-timing-function: cubic-bezier(0, 0, 0.2, 1);
-  }
-}
-
-.animate-bounce {
-  animation: bounce 1s infinite;
-}
-
-/* Custom gradient backgrounds */
+/* Custom gradient backgrounds - used sparingly */
 .gradient-primary {
   background: linear-gradient(135deg, #0EA5E9 0%, #3B82F6 100%);
 }
@@ -113,44 +40,189 @@ html {
   background: linear-gradient(135deg, #111111 0%, #374151 100%);
 }
 
-/* Image lazy loading */
-img[loading="lazy"] {
-  opacity: 0;
-  transition: opacity 0.3s;
-}
-
-img[loading="lazy"].loaded {
-  opacity: 1;
-}
-
-/* Mobile optimizations */
+/* Mobile optimizations for touch targets */
 @media (max-width: 768px) {
   .container {
     padding-left: 1rem;
     padding-right: 1rem;
   }
   
-  /* Ensure touch targets are at least 44px */
-  button, a {
+  /* Ensure all interactive elements meet WCAG guidelines */
+  button, a, input, select, textarea {
     min-height: 44px;
     min-width: 44px;
   }
 }
 
-/* Print styles */
-@media print {
-  .no-print {
-    display: none !important;
+/* High contrast mode improvements */
+@media (prefers-contrast: high) {
+  .text-gray-600 {
+    color: #1f2937 !important; /* Darker gray for better contrast */
+  }
+  .text-gray-500 {
+    color: #374151 !important;
+  }
+  .bg-gray-50 {
+    background-color: #f9fafb !important;
+  }
+  .border-gray-300 {
+    border-color: #6b7280 !important;
   }
 }
 
-/* Reduced motion support */
+/* Reduced motion preferences */
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
+  .animate-fadeInUp,
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    animation: none !important;
   }
+  
+  .transition-all,
+  .transition-colors,
+  .transition-transform,
+  .transition-opacity {
+    transition: none !important;
+  }
+  
+  .transform {
+    transform: none !important;
+  }
+}
+
+/* Print optimizations */
+@media print {
+  .no-print,
+  .animate-spin,
+  .animate-pulse,
+  .animate-bounce {
+    display: none !important;
+  }
+  
+  * {
+    color: black !important;
+    background: white !important;
+    box-shadow: none !important;
+  }
+  
+  a {
+    text-decoration: underline !important;
+  }
+  
+  .btn {
+    border: 1px solid black !important;
+    padding: 0.5rem !important;
+  }
+}
+
+/* Ensure no cumulative layout shift */
+.hero-image-container {
+  width: 100%;
+  height: 600px;
+  position: relative;
+  overflow: hidden;
+}
+
+.product-image-container {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  position: relative;
+  overflow: hidden;
+  background-color: #f3f4f6; /* Fallback background */
+}
+
+/* Loading skeleton for better perceived performance */
+.skeleton {
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+  animation: loading 1.5s infinite;
+}
+
+@keyframes loading {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skeleton {
+    animation: none;
+    background: #f0f0f0;
+  }
+}
+
+/* Focus indicators with sufficient contrast */
+.focus-visible:focus-visible {
+  outline: 2px solid #0EA5E9;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Custom scrollbar with better accessibility */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #0EA5E9;
+  border-radius: 6px;
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #0284c7;
+}
+
+/* Ensure sufficient color contrast for all text */
+.text-gray-600 {
+  color: #4b5563; /* WCAG AA compliant */
+}
+
+.text-gray-500 {
+  color: #6b7280; /* WCAG AA compliant */
+}
+
+/* Improved button states */
+.btn:focus-visible {
+  outline: 2px solid #0EA5E9;
+  outline-offset: 2px;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+}
+
+/* Consistent spacing throughout the app */
+.section-padding {
+  padding: 4rem 0; /* 64px top/bottom */
+}
+
+@media (max-width: 768px) {
+  .section-padding {
+    padding: 2rem 0; /* 32px on mobile */
+  }
+}
+
+/* Error states with good contrast */
+.error-text {
+  color: #dc2626; /* WCAG AA compliant red */
+}
+
+.success-text {
+  color: #059669; /* WCAG AA compliant green */
 }

@@ -1,17 +1,26 @@
 import React, { useState } from 'react';
 import { Heart, Plus, Star } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 const ProductCard = ({ product }) => {
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [selectedColor, setSelectedColor] = useState(product.colors[0]);
   const [isLoading, setIsLoading] = useState(false);
 
-  const handleQuickAdd = async () => {
+  const handleQuickAdd = async (e) => {
+    e.preventDefault();
+    e.stopPropagation();
     setIsLoading(true);
     // Simulate API call
     await new Promise(resolve => setTimeout(resolve, 1000));
     setIsLoading(false);
     // You would typically show a toast notification here
+  };
+
+  const handleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setIsWishlisted(!isWishlisted);
   };
 
   const formatPrice = (price) => {
@@ -23,7 +32,7 @@ const ProductCard = ({ product }) => {
   };
 
   return (
-    <div className="group relative bg-white rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden">
+    <Link to={`/product/${product.id}`} className="group relative bg-white rounded-lg shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden block">
       {/* Product Image */}
       <div className="relative aspect-square overflow-hidden bg-gray-100">
         <img
@@ -49,7 +58,7 @@ const ProductCard = ({ product }) => {
 
         {/* Wishlist Button */}
         <button
-          onClick={() => setIsWishlisted(!isWishlisted)}
+          onClick={handleWishlist}
           className="absolute top-3 right-3 p-2 bg-white rounded-full shadow-md hover:shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100"
         >
           <Heart 
@@ -118,7 +127,11 @@ const ProductCard = ({ product }) => {
             {product.colors.map((color, index) => (
               <button
                 key={index}
-                onClick={() => setSelectedColor(color)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setSelectedColor(color);
+                }}
                 className={`w-4 h-4 rounded-full border-2 transition-all duration-200 ${
                   selectedColor === color
                     ? 'border-gray-900 scale-110'
@@ -131,7 +144,7 @@ const ProductCard = ({ product }) => {
           </div>
         </div>
       </div>
-    </div>
+    </Link>
   );
 };
 

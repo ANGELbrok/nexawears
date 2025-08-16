@@ -7,10 +7,18 @@ import NewArrivals from './NewArrivals';
 import Testimonials from './Testimonials';
 import Newsletter from './Newsletter';
 import Footer from './Footer';
+import SEOHead from './SEOHead';
 
 const Home = () => {
   return (
     <div className="min-h-screen">
+      <SEOHead 
+        title="Nexawears - Premium Streetwear & Essentials | Everyday Style Built to Last"
+        description="Discover premium streetwear and essentials at Nexawears. Breathable fabrics, tailored fit, wear-all-day comfort. Free shipping on orders over ₹1,999. Shop now!"
+        canonical="https://nexawears.com"
+        type="website"
+      />
+      
       <Header />
       <main>
         <Hero />

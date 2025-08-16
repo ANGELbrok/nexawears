@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://nexawears.com/sitemap.xml
+
+# Crawl-delay for respectful crawling
+Crawl-delay: 1
+
+# Block access to admin or sensitive areas (if any in future)
+Disallow: /admin/
+Disallow: /api/
+Disallow: /checkout/
+Disallow: /account/
+
+# Allow access to product pages and main content
+Allow: /product/
+Allow: /men/
+Allow: /women/
+Allow: /kids/
+Allow: /new/
+Allow: /sale/
+Allow: /about
+Allow: /contact
